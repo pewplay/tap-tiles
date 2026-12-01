@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Tap Tiles",
+  "description": "Tap the black piano keys as they scroll down and play Beethoven, Pachelbel and more note by note. Free piano tiles game in your browser.",
+  "about": "Tap Tiles is a piano rhythm game set on a polished wooden keyboard with ivory lanes and glossy lacquered keys. Black tiles slide down the board one row at a time, and every tile you tap plays the next note of a famous melody, so a clean run sounds like a real performance.\n\nChoose from four classical tunes that are free for everyone to play: Beethoven's Ode to Joy and Für Elise, Pachelbel's Canon in D and the traditional Twinkle Twinkle Little Star. The tiles follow the shape of the melody, moving right as the music rises and left as it falls.\n\nIn Classic mode you race through fifty tiles as quickly as you can, and your best time is saved for every song. Arcade mode never ends: the board speeds up with every tile until a miss stops the music. Tap a white space or let a black tile slip away and the game is over.",
+  "howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up.",
+  "controls": [
+    {
+      "input": "Tap a tile",
+      "action": "Play the note"
+    },
+    {
+      "input": "D F J K",
+      "action": "Tap the four lanes"
+    },
+    {
+      "input": "1 2 3 4",
+      "action": "Tap the four lanes"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Look one row ahead so your next tap is already planned.",
+    "Use two thumbs on a phone: one for each half of the board.",
+    "In Classic mode the clock starts on your first tap.",
+    "Know the song? The tiles move with the melody."
+  ],
+  "faq": [
+    {
+      "question": "Is Tap Tiles free to play?",
+      "answer": "Yes. Tap Tiles is free and runs in your browser, with nothing to download."
+    },
+    {
+      "question": "Which songs can I play?",
+      "answer": "Ode to Joy and Für Elise by Beethoven, Canon in D by Pachelbel and Twinkle Twinkle Little Star."
+    },
+    {
+      "question": "Can I play with a keyboard?",
+      "answer": "Yes. Use D, F, J and K, or the number keys 1 to 4, for the four lanes."
+    }
+  ],
+  "category": "Casual",
+  "tags": [
+    "piano",
+    "tiles",
+    "music",
+    "rhythm",
+    "tap"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tap Tiles</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #1a1410; --accent: #e9c46a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Tap Tiles game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up.", "controls": [{"input": "Tap a tile", "action": "Play the note"}, {"input": "D F J K", "action": "Tap the four lanes"}, {"input": "1 2 3 4", "action": "Tap the four lanes"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Look one row ahead so your next tap is already planned.", "Use two thumbs on a phone: one for each half of the board.", "In Classic mode the clock starts on your first tap.", "Know the song? The tiles move with the melody."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
