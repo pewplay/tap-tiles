@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Tap Tiles",
-  "description": "Tap the black piano keys as they scroll down and play Beethoven, Pachelbel and more note by note. Free piano tiles game in your browser.",
-  "about": "Tap Tiles is a piano rhythm game set on a polished wooden keyboard with ivory lanes and glossy lacquered keys. Black tiles slide down the board one row at a time, and every tile you tap plays the next note of a famous melody, so a clean run sounds like a real performance.\n\nChoose from four classical tunes that are free for everyone to play: Beethoven's Ode to Joy and Für Elise, Pachelbel's Canon in D and the traditional Twinkle Twinkle Little Star. The tiles follow the shape of the melody, moving right as the music rises and left as it falls.\n\nIn Classic mode you race through fifty tiles as quickly as you can, and your best time is saved for every song. Arcade mode never ends: the board speeds up with every tile until a miss stops the music. Tap a white space or let a black tile slip away and the game is over.",
-  "howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up.",
+  "description": "Tap the black piano keys as they scroll down, play Beethoven and Pachelbel note by note, and race friends on the same sequence. Free browser game.",
+  "about": "Tap Tiles is a piano rhythm game set on a polished wooden keyboard with ivory lanes and glossy lacquered keys. Black tiles slide down the board one row at a time, and every tile you tap plays the next note of a famous melody, so a clean run sounds like a real performance.\n\nChoose from four classical tunes that are free for everyone to play: Beethoven's Ode to Joy and Für Elise, Pachelbel's Canon in D and the traditional Twinkle Twinkle Little Star. The tiles follow the shape of the melody, moving right as the music rises and left as it falls.\n\nIn Classic mode you race through fifty tiles as quickly as you can, and your best time is saved for every song. Arcade mode never ends: the board speeds up with every tile until a miss stops the music. Tap a white space or let a black tile slip away and the game is over.\n\nYou can also race: against the computer, against a friend on half the screen each, or online with a code or a quick match. Both racers get exactly the same fifty tiles from the same song; a wrong tap stumbles you for a second, and the first to finish the song wins.",
+  "howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up. In a race, both players tap the same fifty tiles: a wrong tap stumbles you for one second, and the first to finish wins. In 2 players, Player 1 uses A S D F and Player 2 uses J K L and semicolon, or each taps their half of the screen.",
   "controls": [
     {
       "input": "Tap a tile",
@@ -20,13 +20,22 @@
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Race: D F J K / 1 2 3 4",
+      "action": "Tap the four lanes"
+    },
+    {
+      "input": "2 players: A S D F · J K L ;",
+      "action": "Player 1 and Player 2 tap their lanes"
     }
   ],
   "tips": [
     "Look one row ahead so your next tap is already planned.",
     "Use two thumbs on a phone: one for each half of the board.",
     "In Classic mode the clock starts on your first tap.",
-    "Know the song? The tiles move with the melody."
+    "Know the song? The tiles move with the melody.",
+    "In a race, a steady rhythm beats frantic tapping: one stumble costs a full second."
   ],
   "faq": [
     {
@@ -40,6 +49,14 @@
     {
       "question": "Can I play with a keyboard?",
       "answer": "Yes. Use D, F, J and K, or the number keys 1 to 4, for the four lanes."
+    },
+    {
+      "question": "Can I race a friend online?",
+      "answer": "Yes. Choose Online, share the six-character code with a friend, or join a quick match. You both tap the same fifty tiles from the same song, and the first to finish wins."
+    },
+    {
+      "question": "Can two people play on the same device?",
+      "answer": "Yes. In 2 players mode each racer gets half the screen: Player 1 taps with A S D F, Player 2 with J K L and semicolon, or you both tap your own half."
     }
   ],
   "category": "Casual",
@@ -48,16 +65,19 @@
     "tiles",
     "music",
     "rhythm",
-    "tap"
+    "tap",
+    "multiplayer",
+    "online",
+    "race"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false

@@ -1,36 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1410">
   <title>Tap Tiles</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #1a1410; --accent: #e9c46a; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Tap Tiles game area"></canvas>
-
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+  <main id="app">
+    <div id="hud" class="hidden">
+      <span id="hud-mode" class="chip"></span>
+      <span id="hud-score" class="chip" aria-live="polite"></span>
+      <span id="ping" class="chip hidden"></span>
     </div>
-
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <div id="stage" class="hidden">
+      <canvas id="game" role="img" aria-label="Tap Tiles board: black piano keys scroll down four ivory lanes; tap each black key in order and never touch the white"></canvas>
+    </div>
+    <div class="topbar">
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a12"/><rect x="6" y="5" width="40" height="42" rx="4" fill="#f2e8d4"/><path d="M16 5v42M26 5v42M36 5v42" stroke="rgba(120,100,70,.45)"/><rect x="17" y="31" width="8" height="14" rx="2" fill="#141418"/><rect x="37" y="19" width="8" height="14" rx="2" fill="#141418"/><rect x="7" y="8" width="8" height="14" rx="2" fill="#141418"/><rect x="27" y="40" width="8" height="7" rx="2" fill="#e9c46a"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Tap Tiles</h1>
+            <p class="pp-start-lead">Tap the black piano keys as they scroll down the ivory board — every key plays the next note. Race a friend on the very same sequence.</p>
+          </div>
+        </header>
+        <div class="songbar">
+          <span class="songbar-label" id="song-label">Song</span>
+          <div class="pp-seg song-seg" role="group" aria-labelledby="song-label">
+            <button class="seg-btn song" type="button" data-song="0">Ode to Joy</button>
+            <button class="seg-btn song" type="button" data-song="1">Für Elise</button>
+            <button class="seg-btn song" type="button" data-song="2">Twinkle</button>
+            <button class="seg-btn song" type="button" data-song="3">Canon in D</button>
+          </div>
+        </div>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1d12"/><rect x="52" y="4" width="56" height="82" rx="4" fill="#f2e8d4"/><path d="M66 4v82M80 4v82M94 4v82" stroke="rgba(120,100,70,.45)"/><rect x="67" y="58" width="12" height="24" rx="3" fill="#141418"/><rect x="95" y="36" width="12" height="24" rx="3" fill="#141418"/><rect x="53" y="14" width="12" height="24" rx="3" fill="#141418"/><rect x="81" y="70" width="12" height="14" rx="3" fill="#e9c46a"/></svg>
+            <h2 class="pp-mode-title">Solo</h2>
+            <p class="pp-mode-text">Classic: 50 tiles against the clock. Arcade: endless, faster and faster.</p>
+            <div class="pp-seg" role="group" aria-label="Solo mode">
+              <button class="seg-btn solo" type="button" data-solo="0">Classic</button>
+              <button class="seg-btn solo" type="button" data-solo="1">Arcade</button>
+            </div>
+            <button id="btn-solo" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1d12"/><rect x="18" y="4" width="52" height="82" rx="4" fill="#f2e8d4"/><rect x="90" y="4" width="52" height="82" rx="4" fill="#e8f0ee"/><path d="M31 4v82M44 4v82M57 4v82M103 4v82M116 4v82M129 4v82" stroke="rgba(120,100,70,.4)"/><rect x="32" y="52" width="11" height="24" rx="3" fill="#141418"/><rect x="58" y="26" width="11" height="24" rx="3" fill="#141418"/><rect x="104" y="44" width="11" height="24" rx="3" fill="#141418"/><rect x="130" y="18" width="11" height="24" rx="3" fill="#141418"/><circle cx="44" cy="14" r="6" fill="#e9c46a"/><rect x="110" y="8" width="12" height="12" fill="#2a9d8f"/></svg>
+            <h2 class="pp-mode-title">vs Computer</h2>
+            <p class="pp-mode-text">Race the computer over 50 tiles on the same sequence. A wrong tap stumbles for a second.</p>
+            <div class="pp-seg" role="group" aria-label="Computer level">
+              <button class="seg-btn lvl" type="button" data-level="0">Steady</button>
+              <button class="seg-btn lvl" type="button" data-level="1">Brisk</button>
+              <button class="seg-btn lvl" type="button" data-level="2">Virtuoso</button>
+            </div>
+            <button id="btn-cpu" class="pp-btn primary" type="button">Race</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1d12"/><rect x="10" y="4" width="64" height="82" rx="4" fill="#f2e8d4"/><rect x="86" y="4" width="64" height="82" rx="4" fill="#e8f0ee"/><path d="M26 4v82M42 4v82M58 4v82M102 4v82M118 4v82M134 4v82" stroke="rgba(120,100,70,.4)"/><rect x="43" y="50" width="14" height="26" rx="3" fill="#141418"/><rect x="11" y="22" width="14" height="26" rx="3" fill="#141418"/><rect x="119" y="42" width="14" height="26" rx="3" fill="#141418"/><rect x="135" y="14" width="14" height="26" rx="3" fill="#141418"/><circle cx="20" cy="14" r="7" fill="#161622"/><text x="20" y="18" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">1</text><circle cx="140" cy="76" r="7" fill="#161622"/><text x="140" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">2</text></svg>
+            <h2 class="pp-mode-title">2 players</h2>
+            <p class="pp-mode-text">Half the screen each, same 50 tiles. Player 1 A S D F, Player 2 J K L ; — or tap.</p>
+            <button id="btn-duo" class="pp-btn primary" type="button">Race</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1d12"/><rect x="22" y="4" width="48" height="82" rx="4" fill="#f2e8d4"/><rect x="90" y="4" width="48" height="82" rx="4" fill="#e8f0ee"/><path d="M34 4v82M46 4v82M58 4v82M102 4v82M114 4v82M126 4v82" stroke="rgba(120,100,70,.4)"/><rect x="47" y="52" width="10" height="24" rx="3" fill="#141418"/><rect x="23" y="26" width="10" height="24" rx="3" fill="#141418"/><rect x="115" y="44" width="10" height="24" rx="3" fill="#141418"/><rect x="91" y="18" width="10" height="24" rx="3" fill="#141418"/><path d="M70 70a14 14 0 0 1 20 0M74 76a8 8 0 0 1 12 0" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">Online</h2>
+            <p class="pp-mode-text">Race a friend with a code, or join a quick match. Same sequence, first to 50.</p>
+            <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a12"/><rect x="6" y="5" width="40" height="42" rx="4" fill="#f2e8d4"/><path d="M16 5v42M26 5v42M36 5v42" stroke="rgba(120,100,70,.45)"/><rect x="17" y="31" width="8" height="14" rx="2" fill="#141418"/><rect x="37" y="19" width="8" height="14" rx="2" fill="#141418"/><rect x="7" y="8" width="8" height="14" rx="2" fill="#141418"/><rect x="27" y="40" width="8" height="7" rx="2" fill="#e9c46a"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Tap Tiles</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
-
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up.", "controls": [{"input": "Tap a tile", "action": "Play the note"}, {"input": "D F J K", "action": "Tap the four lanes"}, {"input": "1 2 3 4", "action": "Tap the four lanes"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Look one row ahead so your next tap is already planned.", "Use two thumbs on a phone: one for each half of the board.", "In Classic mode the clock starts on your first tap.", "Know the song? The tiles move with the melody."]};</script>
-  <script src="kit.js"></script>
-  <script src="art.js"></script>
+  <script src="multiplayer/firebase-config.js"></script>
+  <script src="multiplayer/pewplay-mp.js"></script>
+  <script src="multiplayer/pewplay-lobby.js"></script>
+  <script src="multiplayer/pewplay-net.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
