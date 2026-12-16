@@ -2,32 +2,32 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Tap Tiles",
   "description": "Tap the black piano keys as they scroll down, play Beethoven and Pachelbel note by note, and race friends on the same sequence. Free browser game.",
-  "about": "Tap Tiles is a piano rhythm game set on a polished wooden keyboard with ivory lanes and glossy lacquered keys. Black tiles slide down the board one row at a time, and every tile you tap plays the next note of a famous melody, so a clean run sounds like a real performance.\n\nChoose from four classical tunes that are free for everyone to play: Beethoven's Ode to Joy and Für Elise, Pachelbel's Canon in D and the traditional Twinkle Twinkle Little Star. The tiles follow the shape of the melody, moving right as the music rises and left as it falls.\n\nIn Classic mode you race through fifty tiles as quickly as you can, and your best time is saved for every song. Arcade mode never ends: the board speeds up with every tile until a miss stops the music. Tap a white space or let a black tile slip away and the game is over.\n\nYou can also race: against the computer, against a friend on half the screen each, or online with a code or a quick match. Both racers get exactly the same fifty tiles from the same song; a wrong tap stumbles you for a second, and the first to finish the song wins.",
-  "howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up. In a race, both players tap the same fifty tiles: a wrong tap stumbles you for one second, and the first to finish wins. In 2 players, Player 1 uses A S D F and Player 2 uses J K L and semicolon, or each taps their half of the screen.",
+  "about": "Tap Tiles is a piano rhythm game set on a polished wooden keyboard with ivory lanes and glossy lacquered keys. Black tiles slide down the board one row at a time, and every tile you tap plays the next note of a famous melody, so a clean run sounds like a real performance.\n\nChoose from four classical tunes that are free for everyone to play: Beethoven's Ode to Joy and Für Elise, Pachelbel's Canon in D and the traditional Twinkle Twinkle Little Star. The tiles follow the shape of the melody, moving right as the music rises and left as it falls.\n\nIn Classic mode you race through fifty tiles as quickly as you can, and your best time is saved for every song. Arcade mode never ends: the board speeds up with every tile until a miss stops the music. Tap a white space or let a black tile slip away and the game is over.\n\nYou can also race: against the computer, against a friend on half the screen each, or online with a code or a quick match. Both racers get exactly the same fifty tiles from the same song; a wrong tap stumbles you for a second, and the first to finish the song wins. The big scoreboard at the top shows both racers' tiles and the race clock, the mode and song sit top-left, and online a small ping readout sits bottom-left. The red button top-right switches to fullscreen.",
+  "howToPlay": "Tap the black tiles from the bottom up, one row at a time. Tapping a white space or letting a black tile scroll off the board ends the game. Classic is fifty tiles against the clock; Arcade keeps speeding up. In a race, both players tap the same fifty tiles: a wrong tap stumbles you for one second, and the first to finish wins. In 2 players, Player 1 uses A S D F and Player 2 uses J K L and semicolon, or each taps their half of the screen. Your time and tile count are shown large at the top; in a race the scoreboard shows both sides. Use the red button top-right for fullscreen.",
   "controls": [
     {
       "input": "Tap a tile",
       "action": "Play the note"
     },
     {
-      "input": "D F J K",
-      "action": "Tap the four lanes"
-    },
-    {
-      "input": "1 2 3 4",
-      "action": "Tap the four lanes"
-    },
-    {
-      "input": "Esc / P",
-      "action": "Pause"
-    },
-    {
-      "input": "Race: D F J K / 1 2 3 4",
+      "input": "D F J K / 1 2 3 4 / arrow keys",
       "action": "Tap the four lanes"
     },
     {
       "input": "2 players: A S D F · J K L ;",
       "action": "Player 1 and Player 2 tap their lanes"
+    },
+    {
+      "input": "Red button top-right",
+      "action": "Fullscreen on/off"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause (Esc leaves fullscreen first)"
+    },
+    {
+      "input": "M",
+      "action": "Sound on/off"
     }
   ],
   "tips": [
@@ -57,6 +57,10 @@
     {
       "question": "Can two people play on the same device?",
       "answer": "Yes. In 2 players mode each racer gets half the screen: Player 1 taps with A S D F, Player 2 with J K L and semicolon, or you both tap your own half."
+    },
+    {
+      "question": "How do I play in fullscreen?",
+      "answer": "Tap the red button at the top right. It works in the menu and during a race; press Esc or tap it again to come back. On iPhone Safari, where element fullscreen is not available, the button is hidden."
     }
   ],
   "category": "Casual",

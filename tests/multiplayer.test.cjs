@@ -61,7 +61,7 @@ const KEYS = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'];
     name: document.getElementById('ov-name').textContent,
     text: document.getElementById('ov-text').textContent,
     primary: document.getElementById('ov-primary').textContent,
-    hud: document.getElementById('hud-score').textContent,
+    hud: document.getElementById('scoreboard').textContent.replace(/\s+/g,' ').trim(),
     stats: window.__pewplayNetStats ? window.__pewplayNetStats() : null,
     p0: window.__pewplayNetProbes && window.__pewplayNetProbes.p0 ? window.__pewplayNetProbes.p0() : null,
     p1: window.__pewplayNetProbes && window.__pewplayNetProbes.p1 ? window.__pewplayNetProbes.p1() : null,
