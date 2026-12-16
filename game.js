@@ -27,6 +27,13 @@
  * Probes p0/p1 report each board's drawn progress (tiles) on both
  * screens for lag-test.cjs, ball the leader's progress; there is no
  * pointer-follow piece (a tap is instant), so no meScreen probe.
+ *
+ * Rifacimento profondo (16/12/2026): zero-bar HUD in the piano's own
+ * colours — mode panel top-left, big scoreboard top-centre (gold /
+ * teal sides in a race, time + tiles solo), red fullscreen top-right
+ * also in the menu (hidden where unsupported/refused, Esc leaves
+ * fullscreen without pausing), mini ping bottom-left online only.
+ * Direct tap on the keys, no touch buttons; desktop has none either.
  */
 (function () {
   'use strict';
@@ -556,25 +563,30 @@
   window.addEventListener('resize', resize);
 
   function layoutBoards() {
-    var W = geo.w, H = geo.h, gap = 12;
+    var W = geo.w, H = geo.h, gap = 14;
+    /* zero bars: the HUD floats, so boards start below it and stay
+       inset from every edge (portrait scoreboard sits on row two) */
+    var top = W < 640 ? 168 : (H < 520 ? 102 : 122);
+    var mx = W < 640 ? 14 : 22, availH = H - top - 18, availW = W - mx * 2;
     boards = [];
     if (mode === 'solo') {
-      var bw = Math.min(W - 16, H * (W > H ? 0.58 : 0.92));
-      boards[0] = { x: (W - bw) / 2, y: 4, w: bw, h: H - 8 };
+      var bw = Math.min(availW, Math.max(availH * 0.72, W * 0.34));
+      if (W < 640) bw = availW;
+      boards[0] = { x: (W - bw) / 2, y: top, w: bw, h: availH };
     } else if (mode === 'duo') {
-      var dw = (W - gap - 8) / 2;
-      boards[0] = { x: 4, y: 4, w: dw, h: H - 8 };
-      boards[1] = { x: 4 + dw + gap, y: 4, w: dw, h: H - 8 };
+      var dw = (availW - gap) / 2;
+      boards[0] = { x: mx, y: top, w: dw, h: availH };
+      boards[1] = { x: mx + dw + gap, y: top, w: dw, h: availH };
     } else {
       var me = myIdx(), rv = 1 - me;
       if (W >= 620) {
-        var mw = (W - gap - 8) * 0.58, rw = (W - gap - 8) * 0.42;
-        boards[me] = { x: 4, y: 4, w: mw, h: H - 8 };
-        boards[rv] = { x: 4 + mw + gap, y: 4, w: rw, h: H - 8 };
+        var mw = (availW - gap) * 0.58, rw = (availW - gap) * 0.42;
+        boards[me] = { x: mx, y: top, w: mw, h: availH };
+        boards[rv] = { x: mx + mw + gap, y: top, w: rw, h: availH };
       } else {
-        var rh = (H - gap - 8) * 0.34, mh = (H - gap - 8) * 0.66;
-        boards[rv] = { x: W * 0.22, y: 4, w: W * 0.56, h: rh };
-        boards[me] = { x: 4, y: 4 + rh + gap, w: W - 8, h: mh };
+        var rh = (availH - gap) * 0.32, mh = (availH - gap) * 0.68;
+        boards[rv] = { x: W * 0.24, y: top, w: W * 0.52, h: rh };
+        boards[me] = { x: mx, y: top + rh + gap, w: availW, h: mh };
       }
     }
   }
@@ -595,8 +607,13 @@
     var scroll = drawScroll(i);
     var bot = g.y + g.h;
     /* wooden frame + label */
-    ctx.fillStyle = dark ? '#241610' : '#3a2415';
+    var wood = ctx.createLinearGradient(rect.x, rect.y, rect.x, rect.y + rect.h);
+    if (dark) { wood.addColorStop(0, '#33200f'); wood.addColorStop(1, '#1d1108'); }
+    else { wood.addColorStop(0, '#4a2e18'); wood.addColorStop(1, '#2e1a0d'); }
+    ctx.fillStyle = wood;
     roundRect(rect.x, rect.y, rect.w, rect.h, 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(233,196,106,.35)'; ctx.lineWidth = 1;
+    roundRect(rect.x + 2.5, rect.y + 2.5, rect.w - 5, rect.h - 5, 10); ctx.stroke();
     ctx.fillStyle = ACCENT[i];
     ctx.fillRect(rect.x + 10, rect.y + rect.h - 6, rect.w - 20, 3);
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -703,9 +720,39 @@
     var dark = isDark();
     ctx.setTransform(geo.dpr, 0, 0, geo.dpr, 0, 0);
     var bg = ctx.createRadialGradient(geo.w / 2, geo.h * 0.3, 0, geo.w / 2, geo.h / 2, Math.max(geo.w, geo.h) * 0.85);
-    if (dark) { bg.addColorStop(0, '#2c1e13'); bg.addColorStop(1, '#0c0806'); }
-    else { bg.addColorStop(0, '#f3e7d3'); bg.addColorStop(1, '#e2d0ae'); }
+    if (dark) { bg.addColorStop(0, '#2c1e13'); bg.addColorStop(1, '#120b06'); }
+    else { bg.addColorStop(0, '#f3e7d3'); bg.addColorStop(1, '#d9c08e'); }
     ctx.fillStyle = bg; ctx.fillRect(0, 0, geo.w, geo.h);
+    /* stage floor: warm planks under the keyboard, soft spotlight */
+    ctx.fillStyle = dark ? 'rgba(0,0,0,.28)' : 'rgba(122,84,40,.16)';
+    ctx.fillRect(0, geo.h * 0.86, geo.w, geo.h * 0.14);
+    ctx.strokeStyle = dark ? 'rgba(233,196,106,.10)' : 'rgba(90,58,28,.22)';
+    ctx.lineWidth = 1;
+    for (var px = 0; px < geo.w; px += 92) {
+      ctx.beginPath(); ctx.moveTo(px, geo.h * 0.86); ctx.lineTo(px - 26, geo.h); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(0, geo.h * 0.86); ctx.lineTo(geo.w, geo.h * 0.86); ctx.stroke();
+    var spot = ctx.createRadialGradient(geo.w / 2, geo.h * 0.42, 0, geo.w / 2, geo.h * 0.42, Math.max(geo.w, geo.h) * 0.55);
+    spot.addColorStop(0, dark ? 'rgba(255,226,160,.10)' : 'rgba(255,248,225,.35)');
+    spot.addColorStop(1, 'rgba(255,248,225,0)');
+    ctx.fillStyle = spot; ctx.fillRect(0, 0, geo.w, geo.h);
+    /* red stage curtains framing the keyboard on wide screens */
+    if (geo.w > 700) {
+      var cw = Math.min(64, geo.w * 0.055);
+      [0, geo.w - cw].forEach(function (cx0) {
+        var cg = ctx.createLinearGradient(cx0, 0, cx0 + cw, 0);
+        cg.addColorStop(0, dark ? '#4d1013' : '#7a1a1e');
+        cg.addColorStop(0.5, dark ? '#6d161b' : '#9c2229');
+        cg.addColorStop(1, dark ? '#3d0c0f' : '#5d1216');
+        ctx.fillStyle = cg; ctx.fillRect(cx0, 0, cw, geo.h);
+        ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 2;
+        for (var fx = cx0 + 9; fx < cx0 + cw; fx += 13) {
+          ctx.beginPath(); ctx.moveTo(fx, 0); ctx.lineTo(fx, geo.h); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(233,196,106,.85)';
+        ctx.fillRect(cx0, geo.h * 0.62, cw, 5); /* gold tieback */
+      });
+    }
     layoutBoards();
     if (mode !== 'solo') drawBoard(1 - myIdx() === 0 && mode === 'duo' ? 1 : (mode === 'duo' ? 1 : 1 - myIdx()));
     drawBoard(mode === 'duo' ? 0 : myIdx());
@@ -721,14 +768,14 @@
   }
   function banner(big, small) {
     var dark = isDark();
-    ctx.fillStyle = dark ? 'rgba(10,10,16,.66)' : 'rgba(255,255,255,.74)';
+    ctx.fillStyle = dark ? 'rgba(26,16,9,.78)' : 'rgba(255,250,238,.88)';
     ctx.fillRect(0, geo.h / 2 - 52, geo.w, 104);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = dark ? '#ffffff' : '#161622';
+    ctx.fillStyle = dark ? '#f6efe0' : '#2a1d12';
     ctx.font = '900 ' + Math.round(clamp(geo.w * 0.055, 24, 42)) + 'px system-ui, sans-serif';
     ctx.fillText(big, geo.w / 2, geo.h / 2 - 16);
     ctx.font = '700 ' + Math.round(clamp(geo.w * 0.028, 12, 16)) + 'px system-ui, sans-serif';
-    ctx.fillStyle = dark ? 'rgba(255,255,255,.85)' : 'rgba(22,22,34,.8)';
+    ctx.fillStyle = dark ? 'rgba(246,239,224,.85)' : 'rgba(42,29,18,.8)';
     ctx.fillText(small, geo.w / 2, geo.h / 2 + 24);
   }
 
@@ -767,7 +814,7 @@
   requestAnimationFrame(frame);
 
   /* ---------- shell / HUD / overlay ---------- */
-  var startEl = $('start'), hudEl = $('hud'), stageEl = $('stage');
+  var startEl = $('start'), hudModeEl = $('hud-mode'), scoreEl = $('scoreboard'), stageEl = $('stage');
   var overlay = $('overlay'), ovTitle = $('ov-title'), ovName = $('ov-name'), ovText = $('ov-text');
   var ovPrimary = $('ov-primary'), ovSecondary = $('ov-secondary');
   var primaryFn = null;
@@ -787,18 +834,58 @@
   function updateHud() {
     if (!mode || !players.length) return;
     var s = scoreLine();
-    if (s !== lastHud) { lastHud = s; $('hud-score').textContent = s; }
+    if (s === lastHud) return;
+    lastHud = s;
+    var nm = names();
+    if (mode === 'solo') {
+      var p = players[0];
+      scoreEl.classList.add('solo');
+      $('sb-right').classList.add('hidden');
+      if (soloMode === 0) {
+        $('sb-name-l').textContent = '● Time';
+        $('sb-score-l').textContent = p.time.toFixed(2) + 's';
+        $('sb-sub-l').textContent = p.started ? 'clock running' : 'tap a key to start';
+        $('sb-mid-top').textContent = 'TILES';
+        $('sb-mid-main').textContent = p.idx + '/50';
+        $('sb-mid-sub').textContent = 'finish the song';
+      } else {
+        $('sb-name-l').textContent = '● Tiles';
+        $('sb-score-l').textContent = p.idx;
+        $('sb-sub-l').textContent = 'endless';
+        $('sb-mid-top').textContent = 'SPEED';
+        $('sb-mid-main').textContent = p.speed.toFixed(1);
+        $('sb-mid-sub').textContent = 'rows per second';
+      }
+    } else {
+      scoreEl.classList.remove('solo');
+      $('sb-right').classList.remove('hidden');
+      $('sb-name-l').textContent = GLYPH[0] + ' ' + nm[0];
+      $('sb-name-r').textContent = GLYPH[1] + ' ' + nm[1];
+      $('sb-score-l').textContent = players[0].idx;
+      $('sb-score-r').textContent = players[1].idx;
+      $('sb-sub-l').textContent = players[0].stumble > 0 ? 'stumble!' : 'of 50 tiles';
+      $('sb-sub-r').textContent = players[1].stumble > 0 ? 'stumble!' : 'of 50 tiles';
+      $('sb-mid-top').textContent = 'FIRST TO 50';
+      $('sb-mid-main').textContent = raceTime.toFixed(1) + 's';
+      var d = players[0].idx - players[1].idx;
+      $('sb-mid-sub').textContent = d === 0 ? 'level' :
+        nm[d > 0 ? 0 : 1] + ' +' + Math.abs(d);
+    }
   }
   function showStage() {
     startEl.classList.add('hidden');
-    hudEl.classList.remove('hidden');
+    hudModeEl.classList.remove('hidden');
+    scoreEl.classList.remove('hidden');
     stageEl.classList.remove('hidden');
     $('btn-pause').classList.remove('hidden');
-    $('hud-mode').textContent =
-      mode === 'solo' ? 'Solo · ' + (soloMode === 0 ? 'Classic' : 'Arcade') + ' · ' + SONGS[song].name
-      : mode === 'cpu' ? 'vs Computer · ' + LEVELS[level] + ' · ' + SONGS[raceSong].name
-      : mode === 'duo' ? '2 players · ' + SONGS[raceSong].name
-      : 'Online race · ' + SONGS[raceSong].name;
+    $('hud-mode-name').textContent =
+      mode === 'solo' ? 'Solo · ' + (soloMode === 0 ? 'Classic' : 'Arcade')
+      : mode === 'cpu' ? 'vs Computer · ' + LEVELS[level]
+      : mode === 'duo' ? '2 players' : 'Online race';
+    $('hud-mode-sub').textContent =
+      (mode === 'solo' ? SONGS[song].name + ' · ' + SONGS[song].by
+        : SONGS[raceSong].name + ' · ' + SONGS[raceSong].by) +
+      (mode === 'solo' ? (soloMode === 0 ? ' · 50 tiles' : ' · endless') : ' · first to 50');
     lastHud = '';
     resize();
   }
@@ -806,7 +893,8 @@
     leaveOnline();
     mode = null; phase = 'menu'; paused = false; pendingEnd = null;
     hideOverlay();
-    hudEl.classList.add('hidden');
+    hudModeEl.classList.add('hidden');
+    scoreEl.classList.add('hidden');
     stageEl.classList.add('hidden');
     startEl.classList.remove('hidden');
     $('btn-pause').classList.add('hidden');
@@ -876,6 +964,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'Escape' && fsElement()) return; /* Esc esce dal fullscreen, niente pausa */
       if (mode && phase !== 'menu') { e.preventDefault(); togglePause(); }
       return;
     }
@@ -941,6 +1030,33 @@
     if (!muted) tone(660, 0.06, 'triangle', 0.04);
   }
   soundBtn.addEventListener('click', function () { toggleSound(); this.blur(); });
+
+  /* fullscreen: pulsante rosso dentro il gioco, anche in menu.
+     Safari iPhone non ha il fullscreen degli elementi: nascosto.
+     Se la richiesta viene rifiutata (iframe) si nasconde. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    this.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
 
   /* scene arrangement for screenshots + state for headless tests */
   function arrange(n) {

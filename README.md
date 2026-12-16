@@ -11,11 +11,11 @@ Tap the black tiles from the bottom up, one row at a time. Tapping a white space
 | Input | Action |
 |---|---|
 | Tap a tile | Play the note |
-| D F J K | Tap the four lanes |
-| 1 2 3 4 | Tap the four lanes |
-| Esc / P | Pause |
-| Race: D F J K / 1 2 3 4 | Tap the four lanes |
+| D F J K / 1 2 3 4 / arrow keys | Tap the four lanes |
 | 2 players: A S D F · J K L ; | Player 1 and Player 2 tap their lanes |
+| Red button top-right | Fullscreen on/off |
+| Esc / P | Pause (Esc leaves fullscreen first) |
+| M | Sound on/off |
 
 ## Run it locally
 

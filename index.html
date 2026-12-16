@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1a1410">
+  <meta name="theme-color" content="#3a2415">
   <title>Tap Tiles</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -11,15 +11,31 @@
 </head>
 <body>
   <main id="app">
-    <div id="hud" class="hidden">
-      <span id="hud-mode" class="chip"></span>
-      <span id="hud-score" class="chip" aria-live="polite"></span>
-      <span id="ping" class="chip hidden"></span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">Solo</div>
+      <div class="mode-sub" id="hud-mode-sub"></div>
     </div>
+    <div id="scoreboard" class="hidden" aria-live="off">
+      <div class="sb-side left">
+        <div class="sb-name" id="sb-name-l">You</div>
+        <div class="sb-score" id="sb-score-l">0</div>
+        <div class="sb-sub" id="sb-sub-l"></div>
+      </div>
+      <div class="sb-mid"><span id="sb-mid-top">FIRST TO 50</span><span class="sb-mid-main" id="sb-mid-main">0.0s</span><span id="sb-mid-sub"></span></div>
+      <div class="sb-side right" id="sb-right">
+        <div class="sb-name" id="sb-name-r">Rival</div>
+        <div class="sb-score" id="sb-score-r">0</div>
+        <div class="sb-sub" id="sb-sub-r"></div>
+      </div>
+    </div>
+    <div id="ping" class="hidden"></div>
     <div id="stage" class="hidden">
       <canvas id="game" role="img" aria-label="Tap Tiles board: black piano keys scroll down four ivory lanes; tap each black key in order and never touch the white"></canvas>
     </div>
     <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
@@ -33,7 +49,7 @@
           <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a12"/><rect x="6" y="5" width="40" height="42" rx="4" fill="#f2e8d4"/><path d="M16 5v42M26 5v42M36 5v42" stroke="rgba(120,100,70,.45)"/><rect x="17" y="31" width="8" height="14" rx="2" fill="#141418"/><rect x="37" y="19" width="8" height="14" rx="2" fill="#141418"/><rect x="7" y="8" width="8" height="14" rx="2" fill="#141418"/><rect x="27" y="40" width="8" height="7" rx="2" fill="#e9c46a"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Tap Tiles</h1>
-            <p class="pp-start-lead">Tap the black piano keys as they scroll down the ivory board — every key plays the next note. Race a friend on the very same sequence.</p>
+            <p class="pp-start-lead">Tap the black piano keys as they scroll down the ivory board — every key plays the next note. Race a friend on the very same sequence. Tap the keys, or use D F J K; the red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="songbar">
@@ -74,9 +90,9 @@
             <button id="btn-duo" class="pp-btn primary" type="button">Race</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1d12"/><rect x="22" y="4" width="48" height="82" rx="4" fill="#f2e8d4"/><rect x="90" y="4" width="48" height="82" rx="4" fill="#e8f0ee"/><path d="M34 4v82M46 4v82M58 4v82M102 4v82M114 4v82M126 4v82" stroke="rgba(120,100,70,.4)"/><rect x="47" y="52" width="10" height="24" rx="3" fill="#141418"/><rect x="23" y="26" width="10" height="24" rx="3" fill="#141418"/><rect x="115" y="44" width="10" height="24" rx="3" fill="#141418"/><rect x="91" y="18" width="10" height="24" rx="3" fill="#141418"/><path d="M70 70a14 14 0 0 1 20 0M74 76a8 8 0 0 1 12 0" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1d12"/><rect x="22" y="4" width="48" height="82" rx="4" fill="#f2e8d4"/><rect x="90" y="4" width="48" height="82" rx="4" fill="#e8f0ee"/><path d="M34 4v82M46 4v82M58 4v82M102 4v82M114 4v82M126 4v82" stroke="rgba(120,100,70,.4)"/><rect x="47" y="52" width="10" height="24" rx="3" fill="#141418"/><rect x="23" y="26" width="10" height="24" rx="3" fill="#141418"/><rect x="115" y="44" width="10" height="24" rx="3" fill="#141418"/><rect x="91" y="18" width="10" height="24" rx="3" fill="#141418"/><path d="M70 70a14 14 0 0 1 20 0M74 76a8 8 0 0 1 12 0" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Online</h2>
-            <p class="pp-mode-text">Race a friend with a code, or join a quick match. Same sequence, first to 50.</p>
+            <p class="pp-mode-text">Race a friend with a code, or join a quick match. Same sequence, first to 50; ping sits bottom-left.</p>
             <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
           </article>
         </div>
